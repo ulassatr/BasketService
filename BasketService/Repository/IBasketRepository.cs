@@ -8,5 +8,6 @@ namespace BasketService.Repository
         Task<Basket> GetBasket(string basketId);
         Task<Basket> CreateBasket(Basket basket);
         Task<Basket> AddItem(Basket basket);
+        Task DeleteBasket(string basketId);
     }
 }

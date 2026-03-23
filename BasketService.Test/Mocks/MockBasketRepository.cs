@@ -44,6 +44,9 @@ namespace BasketService.Test.Mocks
                     return item;
                 });
 
+            mockRepo.Setup(x => x.DeleteBasket(It.IsAny<string>()))
+                .Returns(Task.CompletedTask);
+
             return mockRepo;
         }
     }
