@@ -34,5 +34,10 @@ namespace BasketService.Repository
 
             return basket;
         }
+
+        public async Task DeleteBasket(string basketId)
+        {
+            await _redisCache.RemoveAsync(basketId);
+        }
     }
 }

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Threading.Tasks;
 using BasketService.Application.Commands.AddItemToBasket;
+using BasketService.Application.Commands.DeleteBasket;
 using BasketService.Application.Queries.GetBasket;
 using BasketService.Dtos;
 using MediatR;
@@ -38,6 +39,15 @@ namespace BasketService.Controllers
             var resp = await _mediator.Send(command);
 
             return Ok(resp ?? new BasketDto());
+        }
+
+        [HttpDelete("{basketId}")]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        public async Task<IActionResult> DeleteBasket(string basketId)
+        {
+            await _mediator.Send(new DeleteBasketCommand { BasketId = basketId });
+
+            return NoContent();
         }
     }
 }
