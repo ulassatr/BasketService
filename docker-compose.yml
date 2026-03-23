@@ -1,21 +1,29 @@
-version: "3.2"
+version: "3.8"
+
 services:
 
   redis:
-    image: redis
+    image: redis:alpine
+    container_name: basketservice_redis
     ports:
       - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   basketservice:
-    build: .
+    container_name: basketservice_api
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
       - "8085:80"
     restart: always
     depends_on:
-      - redis
+      redis:
+        condition: service_healthy
     environment:
-      - WAIT_HOSTS=redis:6379
-
-          
-        
-
+      - ASPNETCORE_ENVIRONMENT=Production
+      - CacheSettings__ConnectionString=redis:6379
